@@ -61,3 +61,6 @@
 19- Depends and Injection concept
 20- FastApi connects to database
 backend->app->main.py with this line from app.core.config import settings
+
+- uv add alembic  
+- uv run alembic init -t async alembic
