@@ -11,8 +11,8 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
 
 
   **10 - Why PostgreSQL with Docker**
-  - With one image of PostgreSQL, you can run one or more PostgreSQL Containers. 
-  
+  - With one image of PostgreSQL, you can run one or more PostgreSQL Containers.
+
   **11 - PostgreSQL in Docker Setup**
    - To save user data in the database 
    - Download **PostgreSQL** from Docker image
@@ -25,6 +25,8 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
          - docker compose stop
       - To **start** the container
          - docker compose start
+       
+   **12 - Connect with psql**
 ___
 **Commands**
 - **Initiate the backend with uv command**
