@@ -1,4 +1,15 @@
-# FASTAPI
+
+# 🦜🔗 FASTAPI
+
+
+![Python](https://img.shields.io/badge/Python-3.14%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Latest-2496ED?logo=docker&logoColor=white)
+
+
+This repository is my record of learning FastAPI. I followed the ([YouTube Tech With Rathan](https://www.youtube.com/playlist?list=PLZLt4fkyUEkM)) by Rathan Kumar, wrote the code and made notes along the way.
+
+
   **10 - Why PostgreSQL with Docker**
   - With one image of PostgreSQL, you can run one or more PostgreSQL Containers. 
   **11 - PostgreSQL in Docker Setup**
