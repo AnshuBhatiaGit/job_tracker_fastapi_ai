@@ -16,7 +16,15 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
   **11 - PostgreSQL in Docker Setup**
    - To save user data in the database 
    - Download **PostgreSQL** from Docker image
-      - Runs on 5432 port
+      - Runs on **5432** port
+      - Run **Docker container**
+         - docker compose up -d
+      - To see the **process** are running
+         - docker compose ps
+      - To **stop** the container
+         - docker compose stop
+      - To **start** the container
+         - docker compose start
 ___
 **Commands**
 - **Initiate the backend with uv command**
