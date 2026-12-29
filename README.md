@@ -16,5 +16,5 @@
 |-----------|--------------|---------|--------------|---------|
 | **backend**  ||  |  |Main Project Folder |
 |**backend** || pyproject.toml| | Define the entry point <br>`[tool.fastapi]` <br> `entrypoint = "app.main:app"`    |
-|  | **app** | `__init__.py `|  | To make it a package|
+| **backend** | **app** | `__init__.py `|  | To make it a package|
 |   ||  main.py| `home()` <br> `health()`|Endpoints |
