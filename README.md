@@ -9,7 +9,7 @@
 - **Make uv project fastapi project (Installs Pydantic and uvcorn Server)**
    - uv add "fastapi[standard]"
 
-- **Runs the fastapi server (entry path in toml file) from app folder**
+- **Runs the fastapi server (entry path in pyproject.toml file) from app folder**
    - uv run fastapi dev 
 
 | FOLDER | SUBFOLDER | FILES | METHODS | PURPOSE | 
