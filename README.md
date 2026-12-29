@@ -15,6 +15,6 @@
 | FOLDER | SUBFOLDER | FILES | METHODS | PURPOSE | 
 |-----------|--------------|---------|--------------|---------|
 | **backend**  ||  |  |Main Project Folder |
-|**backend** || pyproject.toml| | Define the entry point `[tool.fastapi]entrypoint = "app.main:app"`    |
+|**backend** || pyproject.toml| | Define the entry point <br>`[tool.fastapi]` <br> `entrypoint = "app.main:app"`    |
 |  | **app** | `__init__.py `|  | To make it a package|
 |   ||  main.py| `home()` |Endpoints |
