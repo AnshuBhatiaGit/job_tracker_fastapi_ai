@@ -18,28 +18,34 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
    - Download **PostgreSQL** from Docker image
       - Runs on **5432** port
       - Run **Docker container**
-         - docker compose up -d
+         - `docker compose up -d`
       - To see the **process** are running
-         - docker compose ps
+         - `docker compose ps`
       - To **stop** the container
-         - docker compose stop
+         - `docker compose stop`
       - To **start** the container
-         - docker compose start
+         - `docker compose start`
        
    **12 - Connect with psql**
+   - **psql command line utility** for PostgreSQL
+     - `docker compose exec db psql -U <username> -d <database_name>`
+   - **psql** commands
+     - \l to see all database
+     - \dt to see all tables
+     - \q to exit out of database
 ___
 **Commands**
 - **Initiate the backend with uv command**
-   - uv init backend --no-package --python 3.14
+   - `uv init backend --no-package --python 3.14`
 
 - **Run the project**
-   - uv run main.py
+   - `uv run main.py`
 
 - **Create uv project fastapi project (Installs Pydantic and uvcorn Server)**
-   - uv add "fastapi[standard]"
+   - `uv add "fastapi[standard]"`
 
 - **Runs the fastapi server (entry path in pyproject.toml file) from app folder**
-   - uv run fastapi dev 
+   - `uv run fastapi dev `
 ___
 | FOLDER | SUBFOLDER | FILES | METHODS | PURPOSE | 
 |-----------|--------------|---------|--------------|---------|
