@@ -14,7 +14,8 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
   - With one image of PostgreSQL, you can run one or more PostgreSQL Containers. 
   **11 - PostgreSQL in Docker Setup**
    - To save user data in the database 
-   - Download PostgreSQL from Docker image 
+   - Download PostgreSQL from Docker image
+      - 
 ___
 **Commands**
 - **Initiate the backend with uv command**
@@ -35,3 +36,4 @@ ___
 |**backend** || pyproject.toml| | Define the entry point <br>`[tool.fastapi]` <br> `entrypoint = "app.main:app"`    |
 | **backend** | **app** | `__init__.py `|  | To make it a package|
 |   ||  main.py| `home()` <br> `health()`|Endpoints |
+|**backend**| |compose.yaml| | PostgreSQL Image Settings(Image, ports, volumes etc.)|
