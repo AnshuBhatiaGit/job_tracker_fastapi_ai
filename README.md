@@ -48,12 +48,18 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
    - **PostgreSQL** -  User name, password,db, host, port, Secret_key
 
    **16 - Database url**
-   - **SQLAlchemy** is a Python library (ORM) that allows FastAPI to communicate with a database using Python classes and objects instead of writing SQL queries manually.
+   - **SQLAlchemy** is a Python library (ORM) that allows FastAPI to communicate with a database using Python classes and objects instead of writing SQL queries manually. ORM stands for Object Relational Mapper.
    - Acts as a bridge between FastAPI and database.
-   - To install sqlalchemy
+   - To install **sqlalchemy**
      - ` uv add "sqlalchemy[asyncio]" asyncpg `
+   - To connect to **database**, **sqlalchemy** needs database url in this form
+      - dialect+driver://username:password@host:port/database
+      - To test a function
+         - `uv run python `
+         - ` >>> from app.core.settings import settings`
+         - ` >>> print(settings.database_url)`
 
-ORM stands for Object Relational Mapper.
+
    
 ___
 **Commands**
