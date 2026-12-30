@@ -33,6 +33,18 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
      - \l to see all database
      - \dt to see all tables
      - \q to exit out of database
+
+   **13 - Pydantic Introduction**
+   - Pydantic is a Python library used for data validation, data parsing, and enforcing data types.
+
+   **14 - Pydantic BaseModel**
+   ```python
+   class Product(BaseModel):
+   product_name : str
+   price : int
+   in_stock: bool = True
+   ```
+   
 ___
 **Commands**
 - **Initiate the backend with uv command**
