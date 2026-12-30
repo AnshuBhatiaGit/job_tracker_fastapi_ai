@@ -113,6 +113,17 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
          # The same line, copied again
          return {"message": f"Hello, it is {now}"}
       ```
+**20 - Database Health Check**
+- AsyncSession is a function that is used as a type of a db
+```python
+from sqlalchemy.ext.asyncio import AsyncSession
+@app.get("/health")
+async def health(db: Annotated[AsyncSession, Depends(get_db)]):
+    await db.execute(text("SELECT 1"))
+    return {"status" : "ok", "database":"ok"}
+```
+
+**21 - Push Project to GitHub**
 ___
 **Commands**
 - **Initiate the backend with uv command**
