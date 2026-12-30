@@ -59,8 +59,8 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
          - ` >>> from app.core.settings import settings`
          - ` >>> print(settings.database_url)`
 
-
-   
+   **17 - Create the Async Engine**
+   - To make database connection faster, the engine manages our database connections 
 ___
 **Commands**
 - **Initiate the backend with uv command**
@@ -85,6 +85,8 @@ ________
 |   ||  main.py| `home()` <br> `health()`|Endpoints |
 | **backend** | **app**-->**core** | `__init__.py `|  | To make it a package|
 |   ||  config.py|class Settings <br> `database_url` <br>`settings = Settings()` |Makes PostgreSQL settings pydantic<br> Creates database url <br> To import settings in other class |
+| **backend** | **app**-->**db** | `__init__.py `|  | To make it a package|
+|   ||  session.py| | |
 
 
 
