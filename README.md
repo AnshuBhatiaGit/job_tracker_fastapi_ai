@@ -15,7 +15,7 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
 ## 10. Why PostgreSQL with Docker
   - With one image of PostgreSQL, you can run one or more PostgreSQL Containers.
 
-## 11. PostgreSQL in Docker Setup**
+## 11. PostgreSQL in Docker Setup
  - To save user data in the database 
  - Download **PostgreSQL** from Docker image
    - Runs on **5432** port
