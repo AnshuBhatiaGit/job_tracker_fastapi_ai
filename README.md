@@ -9,7 +9,8 @@
 
 This repository is my record of learning FastAPI. I followed the ([YouTube Tech With Rathan](https://www.youtube.com/playlist?list=PLZLt4fkyUEkM)) by Rathan Kumar, wrote the code and made notes along the way.
 
-[What is structured output?](#10-why-postgresql-with-docker)
+10. [Why PostgreSQL with Docker](#10-why-postgresql-with-docker)
+19. [FastAPI Depends Explained](#19-fastapi-depends-explained)
 
 ## 10. Why PostgreSQL with Docker
   - With one image of PostgreSQL, you can run one or more PostgreSQL Containers.
@@ -83,7 +84,8 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
     - async with SessionLocal() as session:
         - yield session # yield provides the session to the caller and pauses execution.
    ```
-**19 - FastAPI Depends Explained**
+   
+## 19. FastAPI Depends Explained
    - **Depends()** is useful whenever multiple endpoints need the same functionality or resource.
    - In **FastAPI**, **Depends()** is used for **Dependency Injection**. It allows you to reuse common functionality across multiple API endpoints without repeating code.
 
