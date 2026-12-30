@@ -60,7 +60,26 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
          - ` >>> print(settings.database_url)`
 
    **17 - Create the Async Engine**
-   - To make database connection faster, the engine manages our database connections 
+   - To make database connection faster, the engine manages our database connections
+   - Engine will keep the connection open, new request will borrow the connection
+   - Engine acts as a manager responsible for database connectivity.
+     - The engine is responsible for:
+       - Managing database connections.
+       - Maintaining a connection pool.
+       - Providing connections when queries need to run.
+       - Returning connections to the pool when they are no longer needed.
+   - **create_async_engine** -	Creates an asynchronous database engine
+   - **async_sessionmaker** - Creates a factory that produces database sessions
+      - Because you may have hundreds of API requests coming into your FastAPI application.
+      - Each request needs its own database session.
+      - Instead of manually creating sessions every time, you create a session factory.
+        <img width="1312" height="532" alt="image" src="https://github.com/user-attachments/assets/a2305f80-3967-48df-a32c-c002c31dc200" />
+   ```python
+   async def get_db():
+    - async with SessionLocal() as session:
+        - yield session # yield provides the session to the caller and pauses execution.
+   ```
+
 ___
 **Commands**
 - **Initiate the backend with uv command**
