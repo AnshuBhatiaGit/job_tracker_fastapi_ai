@@ -44,6 +44,8 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
    price : int
    in_stock: bool = True
    ```
+   **15 - .env file**
+   - **PostgreSQL** -  User name, password,db, host, port, Secret_key
    
 ___
 **Commands**
@@ -66,3 +68,5 @@ ___
 | **backend** | **app** | `__init__.py `|  | To make it a package|
 |   ||  main.py| `home()` <br> `health()`|Endpoints |
 |**backend**| |compose.yaml| | PostgreSQL Image Settings(Image, ports = 5432, volumes etc.)|
+|**backend**| |.env| | PostgreSQL User name, password,db, host, port, Secret_key|
+
