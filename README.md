@@ -9,8 +9,9 @@
 
 This repository is my record of learning FastAPI. I followed the ([YouTube Tech With Rathan](https://www.youtube.com/playlist?list=PLZLt4fkyUEkM)) by Rathan Kumar, wrote the code and made notes along the way.
 
+[What is structured output?](#10-why-postgresql-with-docker)
 
-**10 - Why PostgreSQL with Docker**
+## 10. Why PostgreSQL with Docker
   - With one image of PostgreSQL, you can run one or more PostgreSQL Containers.
 
 **11 - PostgreSQL in Docker Setup**
