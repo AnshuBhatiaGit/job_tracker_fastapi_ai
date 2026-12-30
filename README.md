@@ -9,45 +9,45 @@
 
 This repository is my record of learning FastAPI. I followed the ([YouTube Tech With Rathan](https://www.youtube.com/playlist?list=PLZLt4fkyUEkM)) by Rathan Kumar, wrote the code and made notes along the way.
 
-
-  **10 - Why PostgreSQL with Docker**
+**10 - Why PostgreSQL with Docker**
   - With one image of PostgreSQL, you can run one or more PostgreSQL Containers.
 
-  **11 - PostgreSQL in Docker Setup**
-   - To save user data in the database 
-   - Download **PostgreSQL** from Docker image
-      - Runs on **5432** port
-      - Run **Docker container**
-         - `docker compose up -d`
-      - To see the **process** are running
-         - `docker compose ps`
-      - To **stop** the container
-         - `docker compose stop`
-      - To **start** the container
-         - `docker compose start`
+**11 - PostgreSQL in Docker Setup**
+ - To save user data in the database 
+ - Download **PostgreSQL** from Docker image
+   - Runs on **5432** port
+   - Run **Docker container**
+     - `docker compose up -d`
+   - To see the **process** are running
+     - `docker compose ps`
+   - To **stop** the container
+     - `docker compose stop`
+   - To **start** the container
+     - `docker compose start`
        
-   **12 - Connect with psql**
-   - **psql command line utility** for PostgreSQL
-     - `docker compose exec db psql -U <username> -d <database_name>`
-   - **psql** commands
-     - \l to see all database
-     - \dt to see all tables
-     - \q to exit out of database
+**12 - Connect with psql**
+ - **psql command line utility** for PostgreSQL
+   - `docker compose exec db psql -U <username> -d <database_name>`
+ - **psql** commands
+   - \l to see all database
+   - \dt to see all tables
+   - \q to exit out of database
 
-   **13 - Pydantic Introduction**
-   - Pydantic is a Python library used for data validation, data parsing, and enforcing data types.
+**13 - Pydantic Introduction**
+  - Pydantic is a Python library used for data validation, data parsing, and enforcing data types.
 
-   **14 - Pydantic BaseModel**
+**14 - Pydantic BaseModel**
    ```python
    class Product(BaseModel):
    product_name : str
    price : int
    in_stock: bool = True
    ```
-   **15 - .env file**
+ 
+ **15 - .env file**
    - **PostgreSQL** -  User name, password,db, host, port, Secret_key
 
-   **16 - Database url**
+ **16 - Database url**
    - **SQLAlchemy** is a Python library (ORM) that allows FastAPI to communicate with a database using Python classes and objects instead of writing SQL queries manually. ORM stands for Object Relational Mapper.
    - Acts as a bridge between FastAPI and database.
    - To install **sqlalchemy**
@@ -59,7 +59,7 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
          - ` >>> from app.core.settings import settings`
          - ` >>> print(settings.database_url)`
 
-   **17 - Create the Async Engine**
+**17 - Create the Async Engine**
    - To make database connection faster, the engine manages our database connections
    - Engine will keep the connection open, new request will borrow the connection
    - Engine acts as a manager responsible for database connectivity.
@@ -70,7 +70,7 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
        - Returning connections to the pool when they are no longer needed.
    - **create_async_engine** -	Creates an asynchronous database engine
      
-   **18 - Create the Session Factory**
+**18 - Create the Session Factory**
    - **async_sessionmaker** - Creates a factory that produces database sessions
       - Because you may have hundreds of API requests coming into your FastAPI application.
       - Each request needs its own database session.
@@ -81,7 +81,7 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
     - async with SessionLocal() as session:
         - yield session # yield provides the session to the caller and pauses execution.
    ```
-   **19 - FastAPI Depends Explained**
+**19 - FastAPI Depends Explained**
    - **Depends()** is useful whenever multiple endpoints need the same functionality or resource.
    - In **FastAPI**, **Depends()** is used for **Dependency Injection**. It allows you to reuse common functionality across multiple API endpoints without repeating code.
 
@@ -94,26 +94,25 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
      - Reusable filtering logic
      The important thing is that FastAPI calls the dependency function and injects its result into your endpoint.
 
-**Example**
-- **Dependency**: time is dependency
-- **Injection**: FastAPI is providing the dependency to a function
-
-```python
-async def get_time():
-    return datetime.now().strftime("%H:%M:%S")
-
-# Demo routes , only for learning Depends
-@app.get("/time")
-async def show_time(now: Annotated[str, Depends(get_time)]):
-    # Get the current time as texxt, like 14:35:20
-    return {"time":now}
-
-@ app.get("/greeting")
-async def greeting(now: Annotated[str, Depends(get_time)]):
-    # The same line, copied again
-    return {"message": f"Hello, it is {now}"}
-
-```
+     **Example**
+    - **Dependency**: time is dependency
+    - **Injection**: FastAPI is providing the dependency to a function
+    
+     ```python
+     async def get_time():
+         return datetime.now().strftime("%H:%M:%S")
+     
+     # Demo routes , only for learning Depends
+     @app.get("/time")
+     async def show_time(now: Annotated[str, Depends(get_time)]):
+         # Get the current time as texxt, like 14:35:20
+         return {"time":now}
+     
+     @ app.get("/greeting")
+     async def greeting(now: Annotated[str, Depends(get_time)]):
+         # The same line, copied again
+         return {"message": f"Hello, it is {now}"}
+      ```
 ___
 **Commands**
 - **Initiate the backend with uv command**
