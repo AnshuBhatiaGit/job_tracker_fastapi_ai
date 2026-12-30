@@ -46,6 +46,14 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
    ```
    **15 - .env file**
    - **PostgreSQL** -  User name, password,db, host, port, Secret_key
+
+   **16 - Database url**
+   - **SQLAlchemy** is a Python library (ORM) that allows FastAPI to communicate with a database using Python classes and objects instead of writing SQL queries manually.
+   - Acts as a bridge between FastAPI and database.
+   - To install sqlalchemy
+     - ` uv add "sqlalchemy[asyncio]" asyncpg `
+
+ORM stands for Object Relational Mapper.
    
 ___
 **Commands**
@@ -60,13 +68,17 @@ ___
 
 - **Runs the fastapi server (entry path in pyproject.toml file) from app folder**
    - `uv run fastapi dev `
-___
-| FOLDER | SUBFOLDER | FILES | METHODS | PURPOSE | 
-|-----------|--------------|---------|--------------|---------|
+________
+| FOLDER | SUBFOLDER | FILES | METHODS| PURPOSE | 
+|-----------|--------------|---------------|--------------|---------|
 | **backend**  ||  |  |Main Project Folder |
 |**backend** || pyproject.toml| | Define the entry point <br>`[tool.fastapi]` <br> `entrypoint = "app.main:app"` <br> Similar to requirements.txt   |
-| **backend** | **app** | `__init__.py `|  | To make it a package|
-|   ||  main.py| `home()` <br> `health()`|Endpoints |
 |**backend**| |compose.yaml| | PostgreSQL Image Settings(Image, ports = 5432, volumes etc.)|
 |**backend**| |.env| | PostgreSQL User name, password,db, host, port, Secret_key|
+| **backend** | **app** | `__init__.py `|  | To make it a package|
+|   ||  main.py| `home()` <br> `health()`|Endpoints |
+| **backend** | **app**-->**core** | `__init__.py `|  | To make it a package|
+|   ||  config.py|class Settings <br> `database_url` <br>`settings = Settings()` |Makes PostgreSQL settings pydantic<br> Creates database url <br> To import settings in other class |
+
+
 
