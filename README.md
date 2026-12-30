@@ -95,6 +95,9 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
      The important thing is that FastAPI calls the dependency function and injects its result into your endpoint.
 
 **Example**
+- **Dependency**: time is dependency
+- **Injection**: FastAPI is providing the dependency to a function
+
 ```python
 async def get_time():
     return datetime.now().strftime("%H:%M:%S")
