@@ -69,6 +69,8 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
        - Providing connections when queries need to run.
        - Returning connections to the pool when they are no longer needed.
    - **create_async_engine** -	Creates an asynchronous database engine
+     
+   **18 - Create the Session Factory**
    - **async_sessionmaker** - Creates a factory that produces database sessions
       - Because you may have hundreds of API requests coming into your FastAPI application.
       - Each request needs its own database session.
@@ -79,7 +81,36 @@ This repository is my record of learning FastAPI. I followed the ([YouTube Tech 
     - async with SessionLocal() as session:
         - yield session # yield provides the session to the caller and pauses execution.
    ```
+   **19 - FastAPI Depends Explained**
+   - **Depends()** is useful whenever multiple endpoints need the same functionality or resource.
+   - In **FastAPI**, **Depends()** is used for **Dependency Injection**. It allows you to reuse common functionality across multiple API endpoints without repeating code.
 
+     **Examples:**
+     - Database connections
+     - Pagination parameters
+     - Logging
+     - Configuration settings
+     - User permissions
+     - Reusable filtering logic
+     The important thing is that FastAPI calls the dependency function and injects its result into your endpoint.
+
+**Example**
+```python
+async def get_time():
+    return datetime.now().strftime("%H:%M:%S")
+
+# Demo routes , only for learning Depends
+@app.get("/time")
+async def show_time(now: Annotated[str, Depends(get_time)]):
+    # Get the current time as texxt, like 14:35:20
+    return {"time":now}
+
+@ app.get("/greeting")
+async def greeting(now: Annotated[str, Depends(get_time)]):
+    # The same line, copied again
+    return {"message": f"Hello, it is {now}"}
+
+```
 ___
 **Commands**
 - **Initiate the backend with uv command**
@@ -103,9 +134,9 @@ ________
 | **backend** | **app** | `__init__.py `|  | To make it a package|
 |   ||  main.py| `home()` <br> `health()`|Endpoints |
 | **backend** | **app**-->**core** | `__init__.py `|  | To make it a package|
-|   ||  config.py|class Settings <br> `database_url` <br>`settings = Settings()` |Makes PostgreSQL settings pydantic<br> Creates database url <br> To import settings in other class |
+|   ||  config.py|class Settings <br> `database_url` <br>`settings = Settings()  ` |Makes PostgreSQL settings pydantic<br> Creates database url <br> To import settings in other class |
 | **backend** | **app**-->**db** | `__init__.py `|  | To make it a package|
-|   ||  session.py| | |
+|   ||  session.py| get_db()| Gets database connection|
 
 
 
